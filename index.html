@@ -306,6 +306,53 @@
   footer a { text-decoration: none; }
   footer a:hover { color: var(--ink); }
 
+
+  /* Cast */
+  .cast-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; margin-top: 56px; }
+  .cast-grid > * { min-width: 0; }
+  .cast-intro p { color: var(--band-muted); font-size: 15.5px; margin: 0 0 14px; }
+  .cast-intro .odds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 26px 0 30px; }
+  .odds div { border: 1px solid var(--band-line); border-radius: 10px; padding: 12px 10px; text-align: center; }
+  .odds b { display: block; font: 400 24px/1 var(--serif); color: var(--band-ink); }
+  .odds span { display: block; font: 500 11px/1.6 var(--mono); color: var(--band-muted); margin-top: 6px; }
+  .btn-cast { background: #d9a066; color: #16150f; border: 0; cursor: pointer; }
+  .btn-cast:disabled { opacity: .55; cursor: progress; transform: none; }
+  .cast-stage { border: 1px solid var(--band-line); border-radius: 20px; padding: 32px; min-height: 420px; }
+  .cast-empty { color: var(--band-muted); font-size: 15px; display: grid; place-items: center; min-height: 356px; text-align: center; }
+  .cast-pair { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); align-items: center; gap: 8px; }
+  .cast-arrow { text-align: center; color: var(--band-muted); font-size: 20px; }
+  .cast-hex { display: grid; gap: 12px; width: min(200px, 100%); margin: 0 auto; }
+  .cast-hex .ln { position: relative; display: flex; gap: 22%; height: 16px; opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .35s ease; }
+  .cast-hex .ln.on { opacity: 1; transform: none; }
+  .cast-hex .ln span { flex: 1; border-radius: 3px; background: var(--band-ink); }
+  .cast-hex .ln.yang span:last-child { display: none; }
+  .cast-hex .ln.moving span { background: #d9a066; }
+  .cast-hex .ln.picked { outline: 1.5px solid #d9a066; outline-offset: 5px; border-radius: 4px; }
+  .cast-hex .ln .mk { position: absolute; right: -26px; top: 50%; transform: translateY(-50%); font: 500 12px/1 var(--mono); color: #d9a066; }
+  .cast-hex.ghost .ln span { background: var(--band-line); }
+  .cast-name { text-align: center; margin-top: 22px; }
+  .cast-name b { display: block; font: 400 30px/1.1 var(--serif); }
+  .cast-name span { font: 400 13.5px/1.5 var(--sans); color: var(--band-muted); }
+  .cast-text { border-top: 1px solid var(--band-line); margin-top: 28px; padding-top: 20px; display: grid; gap: 14px; }
+  .cast-text .k { color: var(--band-muted); font: 500 11px/1.9 var(--mono); letter-spacing: .1em; display: block; margin-bottom: 2px; }
+  .cast-text p { margin: 0; font-size: 15.5px; line-height: 1.7; }
+  .cast-text p b { font-weight: 500; color: #d9a066; margin-right: 8px; }
+  .cast-text .picked { border-left: 2px solid #d9a066; padding-left: 12px; }
+  .cast-text .alt { color: var(--band-muted); font-size: 12.5px; margin-left: 6px; }
+  .cast-text .src { color: var(--band-muted); font-size: 12px; }
+  .cast-meta { border-top: 1px solid var(--band-line); margin-top: 28px; padding-top: 18px; display: grid; gap: 8px; }
+  .cast-meta .row { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+  .cast-meta .k { color: var(--band-muted); font: 500 11px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  .cast-meta .v { text-align: right; }
+  .cast-log { margin-top: 18px; }
+  .cast-log summary { cursor: pointer; color: var(--band-muted); font: 500 12px/1.6 var(--mono); letter-spacing: .06em; }
+  .cast-log ol { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 4px; font: 400 12.5px/1.6 var(--mono); color: var(--band-muted); }
+  .cast-log li b { color: var(--band-ink); font-weight: 500; }
+  .cast-cmd { display: flex; gap: 8px; margin-top: 16px; }
+  .cast-cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 400 12.5px/1 var(--mono); padding: 12px; border-radius: 8px; background: #0b0a08; color: var(--band-ink); border: 1px solid var(--band-line); }
+  .cast-cmd button { font: 500 12px/1 var(--mono); padding: 0 12px; border-radius: 8px; background: transparent; color: var(--band-ink); border: 1px solid var(--band-line); cursor: pointer; }
+  .cast-note { color: var(--band-muted); font-size: 13px; margin: 22px 0 0; }
+
   @media (max-width: 1000px) {
     .cards { grid-template-columns: repeat(2, 1fr); }
     .flow { grid-template-columns: repeat(2, 1fr); }
@@ -334,6 +381,8 @@
     .thesis-grid > div + div { border-top: 1px solid var(--band-line); margin-top: 28px; }
     .steps { grid-template-columns: 1fr; gap: 36px; margin-top: 64px; }
     .japp { grid-template-columns: 1fr; gap: 48px; }
+    .cast-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cast-stage { padding: 24px 20px; }
     .founder { padding: 28px; }
   }
   @media (max-width: 560px) {
@@ -347,6 +396,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .hex .ln { animation: none; opacity: 1; transform: none; }
+    .cast-hex .ln { transition: none; }
     .btn, .card { transition: none; }
   }
 </style>
@@ -366,6 +416,7 @@
       <a href="#principles">Principles</a>
       <a href="#ontology">Ontology</a>
       <a href="#runtime">Runtime</a>
+      <a href="#cast">Cast</a>
       <a href="#japp">JAPP</a>
       <a href="#status">Status</a>
     </nav>
@@ -556,6 +607,30 @@
     </div>
   </section>
 
+  <section class="band" id="cast" lang="zh-Hant">
+    <div class="wrap">
+      <p class="eyebrow">Cast · 占卦</p>
+      <h2>Cast a hexagram, <em>the slow way</em>.</h2>
+      <div class="cast-grid">
+        <div class="cast-intro">
+          <p>大衍之數五十，其用四十有九。每一爻經三變：分二、掛一、揲四、歸奇；十有八變而成卦。這裡完整模擬這個過程，不是隨機挑一個卦。</p>
+          <p>所以每一爻的機率與手持蓍草相同，而不是銅錢法的 1/8、3/8：</p>
+          <div class="odds" aria-label="Line probabilities">
+            <div><b>6</b><span>老陰 1/16</span></div>
+            <div><b>7</b><span>少陽 5/16</span></div>
+            <div><b>8</b><span>少陰 7/16</span></div>
+            <div><b>9</b><span>老陽 3/16</span></div>
+          </div>
+          <button class="btn btn-cast" id="cast-btn" type="button">起卦</button>
+          <p class="cast-note">亂數來自瀏覽器的密碼學亂數產生器。結果只顯示在你的畫面上，不會送出或保存。</p>
+        </div>
+        <div class="cast-stage" id="cast-stage" aria-live="polite">
+          <div class="cast-empty">靜心，想好要問的事，再按「起卦」。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="alt" id="japp">
     <div class="wrap japp">
       <div>
@@ -662,6 +737,127 @@
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+<script src="iching.js"></script>
+<script>
+  (() => {
+    const I = window.JOSIChing;
+    const btn = document.getElementById('cast-btn');
+    const stage = document.getElementById('cast-stage');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const VALUE_NAME = { 6: '老陰', 7: '少陽', 8: '少陰', 9: '老陽' };
+    const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
+
+    const hexHTML = (bits, { values = null, picked = null, ghost = false } = {}) => {
+      const rows = [];
+      for (let i = 5; i >= 0; i--) {
+        const v = values && values[i];
+        const moving = v === 6 || v === 9;
+        const cls = ['ln', bits[i] ? 'yang' : 'yin', moving ? 'moving' : '', picked === i + 1 ? 'picked' : ''].join(' ');
+        const mark = moving ? `<i class="mk" aria-hidden="true">${v === 9 ? '○' : '×'}</i>` : '';
+        rows.push(`<div class="${cls}" data-i="${i}"><span></span><span></span>${mark}</div>`);
+      }
+      return `<div class="cast-hex${ghost ? ' ghost' : ''}">${rows.join('')}</div>`;
+    };
+
+    const nameHTML = (h) => `<div class="cast-name"><b>${h.symbol} ${h.name}</b><span>${h.image} · 第 ${h.number} 卦</span></div>`;
+
+    const pickedText = (sel, values) => {
+      if (sel.basis === 'primary-judgement') return '本卦卦辭（不變卦）';
+      if (sel.basis === 'changed-judgement') return '之卦卦辭（六爻皆變）';
+      if (sel.basis === 'changed-unchanged-line') return `之卦${I.POSITIONS[sel.line - 1]}爻（不變爻）`;
+      return `本卦 ${I.lineName(sel.line, values[sel.line - 1])}`;
+    };
+
+    const today = () => new Date().toLocaleDateString('sv-SE');
+    let texts = null;
+    const loadTexts = () => texts || (texts = fetch('zhouyi.json').then((r) => r.json())
+      .then((d) => Object.fromEntries(d.hexagrams.map((h) => [h.number, h]))).catch(() => null));
+
+    const variantNote = (h, where) => (h.variants || []).filter((v) => v.where === where)
+      .map((v) => `<span class="alt">（${v.text}，一作${v.alt}）</span>`).join('');
+
+    const textHTML = (book, r, sel) => {
+      if (!book) return '<div class="cast-text"><p class="src">經文載入失敗。</p></div>';
+      const P = book[r.primary.number];
+      const parts = [`<div><span class="k">本卦卦辭 · ${P.name}</span><p>${P.judgementLabel ? P.judgementLabel + '：' : ''}${P.judgement}${variantNote(P, '卦辭')}</p></div>`];
+      if (r.changingLines.length) {
+        const rows = r.changingLines.map((pos) => {
+          const l = P.lines[pos - 1];
+          const picked = sel.basis === 'changing-line' && sel.line === pos ? ' class="picked"' : '';
+          return `<p${picked}><b>${l.label}</b>${l.text}${variantNote(P, l.label)}</p>`;
+        }).join('');
+        parts.push(`<div><span class="k">變爻</span>${rows}</div>`);
+      }
+      if (r.changed) {
+        const C = book[r.changed.number];
+        let extra = '';
+        if (sel.basis === 'changed-unchanged-line') {
+          const l = C.lines[sel.line - 1];
+          extra = `<p class="picked"><b>${l.label}</b>${l.text}${variantNote(C, l.label)}</p>`;
+        }
+        parts.push(`<div><span class="k">之卦卦辭 · ${C.name}</span><p>${C.judgementLabel ? C.judgementLabel + '：' : ''}${C.judgement}${variantNote(C, '卦辭')}</p>${extra}</div>`);
+      }
+      if (r.changingLines.length === 6 && P.extra) {
+        parts.push(`<div><span class="k">${P.extra.label}</span><p>${P.extra.text}</p></div>`);
+      }
+      parts.push('<p class="src">經文：維基文庫《周易》（公有領域）。括號內為異文。</p>');
+      return `<div class="cast-text">${parts.join('')}</div>`;
+    };
+
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      const lines = I.cast();
+      const values = lines.map((l) => l.value);
+      const r = I.read(values);
+      const bits = values.map((v) => (v === 7 || v === 9 ? 1 : 0));
+      const sel = I.selectLine(r.changingLines);
+      const changedBits = bits.map((b, i) => (values[i] === 6 || values[i] === 9 ? 1 - b : b));
+
+      stage.innerHTML = `<div class="cast-pair">
+          <div>${hexHTML(bits, { values, picked: sel.basis === 'changing-line' ? sel.line : null })}<div id="cast-p"></div></div>
+          <div class="cast-arrow" aria-hidden="true">${r.changed ? '→' : ''}</div>
+          <div>${r.changed ? hexHTML(changedBits) : hexHTML(bits, { ghost: true })}<div id="cast-c"></div></div>
+        </div><div id="cast-rest"></div>`;
+
+      const [primaryHex, secondHex] = stage.querySelectorAll('.cast-hex');
+      for (let i = 0; i < 6; i++) {
+        await wait(380);
+        primaryHex.querySelector(`[data-i="${i}"]`).classList.add('on');
+      }
+      document.getElementById('cast-p').innerHTML = nameHTML(r.primary);
+      await wait(300);
+      secondHex.querySelectorAll('.ln').forEach((el) => el.classList.add('on'));
+      document.getElementById('cast-c').innerHTML = r.changed
+        ? nameHTML(r.changed)
+        : '<div class="cast-name"><span>不變卦，無之卦</span></div>';
+
+      const moving = r.changingLines.length
+        ? r.changingLines.map((p) => I.lineName(p, values[p - 1])).join('、') + ' 動'
+        : '無';
+      const log = lines.map((l, i) => {
+        const steps = l.changes.map((c) => c.to).join(' → ');
+        return `<li>${I.lineName(i + 1, l.value)}　49 → ${steps} ÷ 4 = <b>${l.value}</b> ${VALUE_NAME[l.value]}</li>`;
+      }).reverse().join('');
+      const cmd = `bin/casts add --date ${today()} --lines ${values.join('')}`;
+
+      const book = await loadTexts();
+      document.getElementById('cast-rest').innerHTML = textHTML(book, r, sel) + `
+        <div class="cast-meta">
+          <div class="row"><span class="k">變爻</span><span class="v">${moving}</span></div>
+          <div class="row"><span class="k">取</span><span class="v">${pickedText(sel, values)} · 規則 v1</span></div>
+          <div class="row"><span class="k">六爻</span><span class="v">${values.join(' ')}（初→上）</span></div>
+        </div>
+        <details class="cast-log"><summary>十八變的過程</summary><ol>${log}</ol></details>
+        <div class="cast-cmd"><code>${cmd}</code><button type="button" id="cast-copy">複製</button></div>`;
+      document.getElementById('cast-copy').addEventListener('click', async (e) => {
+        try { await navigator.clipboard.writeText(cmd); e.target.textContent = '已複製'; }
+        catch { e.target.textContent = '請手動複製'; }
+      });
+      btn.textContent = '再起一卦';
+      btn.disabled = false;
+    });
+  })();
 </script>
 </body>
 </html>
